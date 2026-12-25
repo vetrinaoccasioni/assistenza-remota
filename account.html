@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/webp" href="logo.webp">
+<title>Accedi o registrati — Assistenza Remota Bisesi Gianluca</title>
+<meta name="description" content="Registrati gratis all'Assistenza Remota Bisesi Gianluca: account gratuito con verifica email, così avvii subito le tue sessioni di aiuto a distanza con condivisione dello schermo in sola visione.">
+<link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<script src="firebase-config.js"></script>
+<script src="otp-config.js"></script>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Logo Assistenza Remota Bisesi Gianluca" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Assistenza Remota Bisesi Gianluca</p>
+  <p class="sottotitolo">Aiuto a distanza con condivisione dello schermo, in sola visione</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Il tuo account</h1>
+  <p id="auth-msg" class="auth-msg" style="display:none"></p>
+
+  <div id="box-non-autenticato">
+    <p>Il servizio è <strong>gratuito</strong>: per usarlo serve solo la <strong>registrazione gratuita con email verificata</strong>. Il tuo account è <strong>unico per tutti i nostri siti</strong> — Assistenza Remota, Convertitore File, Editor PDF, Vetrina Lavoro, Vetrina Auto, Vetrina Occasioni Termini Imerese e l'area clienti di Siti Web &amp; Social Media Manager. Dopo la registrazione ti chiediamo di confermare la tua email: è il modo per tenere i nostri strumenti gratuiti puliti e senza abusi.</p>
+
+    <div class="auth-griglia">
+      <form id="form-accesso" class="auth-box">
+        <h2>Accedi</h2>
+        <label>Email
+          <input type="email" id="log-email" required autocomplete="email">
+        </label>
+        <label>Password
+          <input type="password" id="log-password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="pulsante">Accedi</button>
+        <button type="button" id="btn-google" class="pulsante pulsante-google">Accedi con Google</button>
+      </form>
+
+      <form id="form-registrazione" class="auth-box">
+        <h2>Registrati gratis</h2>
+        <label>Email
+          <input type="email" id="reg-email" required autocomplete="email">
+        </label>
+        <label>Password (almeno 6 caratteri)
+          <input type="password" id="reg-password" required autocomplete="new-password" minlength="6">
+        </label>
+                  <div style="display:flex;gap:10px;align-items:flex-start;background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:12px 14px;margin:4px 0 18px">
+            <input type="checkbox" id="cf-cons" name="Autorizzazione_email" value="Sì, autorizzo" required style="margin-top:4px;transform:scale(1.2)">
+            <label for="cf-cons" style="font-weight:400;font-size:.92rem;color:#444;margin:0;line-height:1.5">Autorizzo Gianluca Bisesi a ricontattarmi e a inviarmi email informative e promozionali sui suoi servizi. Ho letto l'<a href="privacy.html">informativa privacy</a>. *</label>
+          </div>
+          <button type="submit" class="pulsante">Crea il mio account</button>
+        <p class="nota">Registrandoti accetti la nostra <a href="privacy.html">informativa privacy</a>. Dopo la registrazione riceverai l'email di verifica: l'account sarà valido solo dopo la conferma.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="box-autenticato" style="display:none">
+    <p>Hai effettuato l'accesso come <strong id="auth-email"></strong>.</p>
+
+    <div id="sezione-otp" class="auth-box" style="display:none">
+      <h2>Verifica con codice via email</h2>
+      <p>Per attivare del tutto il tuo account puoi usare il <strong>codice a 6 cifre via email</strong>: richiedilo, controlla la tua casella e inseriscilo qui. Mai SMS, solo email.</p>
+      <p id="otp-avviso-config" class="nota" style="display:none;background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:12px 14px">L'invio del codice via email è <strong>in fase di attivazione</strong> (serve il componente server per spedire i codici). Per ora completa la verifica con il <strong>link che ti abbiamo inviato via email</strong>: appena il servizio codici è attivo, questa sezione si sblocca da sola.</p>
+      <p><button type="button" id="btn-otp-invia" class="pulsante">Inviami il codice via email</button></p>
+      <label>Codice a 6 cifre
+        <input type="text" id="otp-codice" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Es. 123456">
+      </label>
+      <p><button type="button" id="btn-otp-verifica" class="pulsante">Verifica il codice e attiva l'account</button></p>
+      <p id="otp-msg" class="auth-msg" style="display:none"></p>
+    </div>
+
+    <p>Con l'email verificata puoi subito creare o raggiungere una sessione di assistenza:</p>
+    <p><a class="pulsante" href="index.html">Vai all'assistenza remota</a></p>
+
+    <p><button type="button" id="btn-esci" class="pulsante pulsante-google">Esci</button></p>
+  </div>
+</main>
+<footer>
+  <p>Assistenza Remota Bisesi Gianluca — servizio gratuito di Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="auth.js"></script>
+<script type="module" src="otp.js"></script>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://vetrinaoccasioni.github.io/vetrina-lavoro/" style="color:#ffb400">Vetrina Lavoro</a> &middot;
+<a href="https://vetrinaoccasioni.site/convertitore-file/" style="color:#ffb400">Convertitore File Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/fumetti/" style="color:#ffb400">Fumetti Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/editor-pdf/" style="color:#ffb400">Editor PDF Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/assistenza-remota/" style="color:#ffb400">Assistenza Remota Bisesi Gianluca</a> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

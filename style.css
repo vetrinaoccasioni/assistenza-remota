@@ -1,0 +1,461 @@
+/* Assistenza Remota Bisesi Gianluca — stile condiviso */
+:root {
+  --blu: #1f4e79;
+  --blu-scuro: #143654;
+  --blu-chiaro: #2f6da3;
+  --grigio: #5a6570;
+  --grigio-chiaro: #eef1f4;
+  --accento: #0284c7;
+  --accento-scuro: #0369a1;
+  --testo: #22282e;
+  --sfondo: #ffffff;
+  --rosso: #c62828;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Manrope", "Segoe UI", Arial, Helvetica, sans-serif;
+  color: var(--testo);
+  background: var(--sfondo);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--blu);
+  color: #fff;
+  padding: 1rem;
+  text-align: center;
+}
+
+header .nome-sito {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+header .sottotitolo {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  justify-content: center;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+nav a:hover { text-decoration: underline; }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 2rem;
+}
+
+h1 { color: var(--blu); font-size: 1.8rem; margin-top: 0.4rem; }
+h2 { color: var(--blu); font-size: 1.3rem; margin-top: 2rem; }
+
+a { color: var(--blu-chiaro); }
+
+.passaggi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.passaggio {
+  background: var(--grigio-chiaro);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.passaggio .numero {
+  display: inline-block;
+  background: var(--accento);
+  color: #fff;
+  font-weight: 800;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  line-height: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.passaggio p { margin: 0; }
+
+.pulsante {
+  display: inline-block;
+  background: var(--accento);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.7rem 1.3rem;
+  border: none;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.pulsante:hover { opacity: 0.9; }
+.pulsante:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pulsante-secondario { background: var(--blu-chiaro); }
+.pulsante-whatsapp { background: #25d366; }
+.pulsante-pericolo { background: var(--rosso); }
+.pulsante-grande {
+  font-size: 1.15rem;
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+}
+
+.nota { font-size: 0.9rem; color: var(--grigio); }
+
+footer {
+  background: var(--blu);
+  color: #fff;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+footer a { color: #ffd9ae; }
+
+@media (max-width: 600px) {
+  header .nome-sito { font-size: 1.25rem; }
+  h1 { font-size: 1.5rem; }
+  nav ul { gap: 0.3rem 0.9rem; }
+}
+
+/* CENTRATURA GENERALE — regola di Gianluca del 24/12/2026: tutto centrato su tutti i siti, visione ottimale anche su smartphone */
+h1,h2,h3,h4{text-align:center}
+section p,.section-lead,.lead{text-align:center}
+ul,ol{list-style-position:inside}
+
+/* === Account, registrazione e blocco servizio === */
+.banner-gratuito {
+  background: #fff8ec;
+  border: 2px solid #f0dcb4;
+  color: #7a5410;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  font-weight: 800;
+  text-align: center;
+  font-size: 1.05rem;
+  margin: 1rem 0;
+}
+
+.blocco-registrazione {
+  border: 3px solid var(--accento);
+  border-radius: 14px;
+  background: #f0f8fd;
+  padding: 1.6rem 1rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.blocco-registrazione .blocco-titolo {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--blu);
+  margin: 0.2rem 0 0.6rem;
+}
+
+.auth-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.auth-box {
+  border: 1px solid var(--grigio-chiaro);
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fbfcfd;
+  text-align: left;
+}
+
+.auth-box label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.auth-box input,
+.auth-box select,
+.auth-box textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.55rem;
+  border: 1px solid var(--grigio);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  background: #fff;
+}
+
+.auth-box .pulsante { border: none; cursor: pointer; font: inherit; margin-right: 0.4rem; }
+.auth-box .pulsante:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pulsante-google { background: var(--blu-chiaro); }
+
+.auth-msg {
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+}
+
+.auth-msg.ok { background: #e6f4ea; color: #1e6b34; border: 1px solid #1e6b34; }
+.auth-msg.errore { background: #fdecea; color: #a1271b; border: 1px solid #a1271b; }
+
+/* === Assistenza remota: sessioni, video, indicazioni e chat === */
+.avviso-onesto {
+  background: #eef6fc;
+  border: 1px solid var(--accento);
+  color: var(--blu-scuro);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.scelta-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.scelta-box {
+  border: 2px solid var(--grigio-chiaro);
+  border-top: 5px solid var(--accento);
+  border-radius: 10px;
+  background: #fbfcfd;
+  padding: 1.2rem 1rem;
+  text-align: center;
+}
+
+.scelta-box h2 { margin-top: 0.2rem; }
+
+.scelta-box input[type="text"] {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 0.5rem auto;
+  padding: 0.6rem;
+  border: 1px solid var(--grigio);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.msg {
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 0.8rem 0;
+}
+.msg.ok { background: #e6f4ea; color: #1e6b34; border: 1px solid #1e6b34; }
+.msg.errore { background: #fdecea; color: #a1271b; border: 1px solid #a1271b; }
+.msg.info { background: #eef4fb; color: var(--blu); border: 1px solid var(--blu); }
+
+.codice-sessione {
+  display: inline-block;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--blu);
+  background: #eef6fc;
+  border: 2px dashed var(--accento);
+  border-radius: 12px;
+  padding: 0.4rem 1rem 0.4rem 1.3rem;
+  margin: 0.5rem 0;
+}
+
+.avviso-condivisione {
+  background: #fdecea;
+  border: 2px solid var(--rosso);
+  color: var(--rosso);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 1rem 0;
+  animation: lampeggio-rosso 1.6s ease-in-out infinite;
+}
+
+@keyframes lampeggio-rosso {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.0); }
+  50% { box-shadow: 0 0 0 6px rgba(198, 40, 40, 0.18); }
+}
+
+.contenitore-video {
+  position: relative;
+  background: #0b1526;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1rem auto;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+}
+
+.contenitore-video.piccolo { max-width: 480px; }
+
+.contenitore-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0b1526;
+}
+
+.contenitore-video canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.contenitore-video.interattivo canvas { pointer-events: none; }
+.contenitore-video.interattivo { cursor: none; touch-action: none; }
+
+.barra-strumenti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 0.8rem 0;
+}
+
+.btn-strumento {
+  background: var(--grigio-chiaro);
+  color: var(--testo);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-strumento.attivo {
+  background: var(--accento);
+  color: #fff;
+  border-color: var(--accento-scuro);
+}
+
+.sezione-chat {
+  border: 1px solid var(--grigio-chiaro);
+  border-radius: 10px;
+  background: #fbfcfd;
+  padding: 1rem;
+  margin: 1.2rem 0;
+  text-align: left;
+}
+
+.sezione-chat h2 { margin-top: 0; }
+
+.elenco-messaggi {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.messaggio {
+  max-width: 82%;
+  border-radius: 12px;
+  padding: 0.5rem 0.8rem;
+  margin: 0.35rem 0;
+  clear: both;
+  word-break: break-word;
+}
+
+.messaggio .mittente {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.75;
+}
+
+.messaggio.mio { background: #dff2fc; float: right; border-bottom-right-radius: 2px; }
+.messaggio.altro { background: var(--grigio-chiaro); float: left; border-bottom-left-radius: 2px; }
+
+.form-messaggio {
+  display: flex;
+  gap: 0.5rem;
+  clear: both;
+}
+
+.form-messaggio input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--grigio);
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* === Sezione programma per il controllo completo === */
+.sezione-programma {
+  border: 3px solid var(--blu);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f4f9fd, #eaf3fb);
+  padding: 1.6rem 1.2rem;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.sezione-programma h2 { margin-top: 0.2rem; }
+
+.etichetta-preparazione {
+  display: inline-block;
+  background: var(--blu);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  border-radius: 999px;
+  padding: 4px 16px;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.avviso-attivazione {
+  background: #fff8ec;
+  border: 2px solid #f0dcb4;
+  color: #7a5410;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+/* --- Controllo completo (programma agente) --- */
+#contenitore-controllo{touch-action:none;cursor:crosshair}
+.riga-testo{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.riga-testo input[type="text"]{flex:1;min-width:200px;max-width:430px;padding:12px;border:1.5px solid #c9d6e2;border-radius:10px;font-size:16px;text-align:left}
+.nota-colludo{background:#fff7e0;border:1.5px dashed #b8860b;border-radius:12px;padding:14px;margin:16px 0;font-size:15px}

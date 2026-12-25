@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy — Assistenza Remota Bisesi Gianluca</title>
+<meta name="description" content="Come Assistenza Remota Bisesi Gianluca tratta i tuoi dati: registrazione con email verificata, consenso alla condivisione dello schermo, nessuna registrazione delle sessioni, dati delle sessioni su Firestore e loro cancellazione.">
+<link rel="canonical" href="https://vetrinaoccasioni.github.io/assistenza-remota/privacy.html">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <a class="marchio" href="index.html">
+      <img src="logo.webp" alt="Logo Assistenza Remota Bisesi Gianluca" width="46" height="46">
+      <span>Assistenza Remota <span class="nome">Bisesi Gianluca</span></span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="account.html" id="auth-link">Accedi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="card privacy">
+    <h1>Privacy e trattamento dei dati</h1>
+    <p class="piccolo">Ultimo aggiornamento: 25 dicembre 2026. Titolare del trattamento: Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager». Per qualsiasi richiesta sui tuoi dati usa i pulsanti di contatto in fondo a questa pagina: ti risponderemo al più presto.</p>
+
+    <h2>1. Registrazione e account</h2>
+    <p>Per usare il servizio serve un account gratuito. Al momento della registrazione raccogliamo il tuo <strong>indirizzo email</strong> e la <strong>password</strong>, gestiti tramite Firebase Authentication (Google). La password è conservata in forma protetta da Firebase: noi non la vediamo e non la conserviamo da nessun'altra parte.</p>
+    <p>L'account è utilizzabile solo dopo la <strong>verifica dell'email</strong>: ti inviamo un messaggio con un link di conferma e l'account si attiva quando lo apri. In questo modo siamo sicuri che l'indirizzo sia tuo e funzionante.</p>
+    <p>Durante la registrazione ti chiediamo anche una <strong>casella di autorizzazione</strong> obbligatoria: è il tuo consenso a ricevere nostre email su novità, offerte e servizi simili. Senza quel consenso l'iscrizione non si completa. Puoi revocarlo in qualsiasi momento scrivendoci: da quel momento non riceverai più email promozionali.</p>
+    <p>Quando verifichi la tua email, salviamo nel database del servizio (Firebase Firestore) una scheda con: indirizzo email, data di registrazione e lo stato del consenso. Serve a far funzionare l'account e a dimostrare il consenso raccolto.</p>
+
+    <h2>2. Consenso alla condivisione dello schermo</h2>
+    <p>La condivisione dello schermo parte <strong>solo con il tuo consenso esplicito, ogni volta</strong>: sei tu a premere «Condividi il mio schermo» e a scegliere dal selettore del browser cosa mostrare (una finestra, una scheda o tutto lo schermo). Se annulli la scelta, non viene condiviso niente.</p>
+    <p>Finché condividi, in pagina è sempre visibile l'avviso «Stai condividendo il tuo schermo» e il pulsante rosso «Interrompi condivisione»: premendolo la visione si chiude all'istante. Anche chi assiste può chiudere la sessione, e la sessione si chiude da sola dopo 30 minuti.</p>
+    <p>Chi assiste vede lo schermo in diretta, ma <strong>non può muovere il tuo mouse né usare la tua tastiera</strong>: dal browser è tecnicamente impossibile. Può solo indicare sullo schermo (puntatore guida, frecce, evidenziazioni) e scrivere nella chat della sessione: i clic e le azioni li fai sempre tu.</p>
+
+    <h2>3. Nessuna registrazione delle sessioni</h2>
+    <p>Le sessioni <strong>non vengono registrate</strong>: né il video dello schermo, né l'audio (che non viene nemmeno richiesto), né le indicazioni del puntatore vengono salvati da nessuna parte. Il video viaggia in diretta tra i due browser e, a sessione chiusa, non ne resta copia.</p>
+
+    <h2>4. Dati tecnici delle sessioni su Firestore</h2>
+    <p>Per far incontrare i due browser, il servizio salva su Firebase Firestore (database del progetto «vetrina-occasioni») un documento tecnico per ogni sessione, identificato dal codice a 6 cifre, con: stato della sessione (in attesa, collegamento, attiva, chiusa), tipo di sessione (visione o controllo), data di creazione e di scadenza, i dati tecnici di collegamento (le «offerte» e «risposte» WebRTC e i candidati di rete necessari a stabilire la connessione diretta) e un segnale di presenza. Per le sessioni con il programma di controllo completo si aggiunge l'indicazione che il programma è pronto.</p>
+    <p>Nella sessione di sola visione, i messaggi della <strong>chat</strong> vengono salvati nella stessa sessione per poter essere letti da entrambi durante l'assistenza.</p>
+    <p><strong>Cancellazione:</strong> alla chiusura la sessione viene segnata come «chiusa» e il codice non è più utilizzabile. I documenti tecnici delle sessioni chiuse e scadute vengono cancellati periodicamente dal database; i messaggi della chat seguono la stessa sorte. Se vuoi la cancellazione immediata dei dati di una tua sessione, scrivici indicando il codice sessione e la data: provvederemo noi.</p>
+
+    <h2>5. Il programma di controllo completo</h2>
+    <p>Per il controllo vero di mouse e tastiera offriamo un piccolo programma da installare sul computer di chi riceve assistenza. Il suo funzionamento è trasparente:</p>
+    <ul>
+      <li><strong>Installazione volontaria:</strong> il programma lo scarica, lo installa e lo avvia solo la persona che riceve assistenza, di sua iniziativa.</li>
+      <li><strong>Nessun avvio automatico:</strong> il programma non parte da solo, non si avvia insieme al computer e non resta attivo in sottofondo: funziona solo mentre è aperto.</li>
+      <li><strong>Solo con codice sessione:</strong> il controllo parte solo dopo che la persona ha inserito a mano il codice della sessione creata dall'assistente sul sito.</li>
+      <li><strong>Sempre visibile:</strong> durante il controllo, sullo schermo del computer assistito resta sempre in vista l'avviso che il controllo è attivo, con il pulsante per terminarlo subito (funziona anche il tasto ESC).</li>
+      <li><strong>Nessuna registrazione:</strong> il programma non registra video, non salva gli eventi di mouse e tastiera e non conserva dati sul computer.</li>
+    </ul>
+
+    <h2>6. Connessione diretta tra browser (WebRTC)</h2>
+    <p>Video, puntatore e — nel controllo completo — gli eventi di mouse e tastiera viaggiano <strong>direttamente tra i due dispositivi</strong> con la tecnologia WebRTC: non passano da nostri server e noi non possiamo vederli né intercettarli. Per trovare il percorso in rete vengono usati i server STUN pubblici di Google, che ricevono solo informazioni tecniche di rete (come l'indirizzo IP) necessarie al collegamento.</p>
+
+    <h2>7. Statistiche di visita</h2>
+    <p>Questo sito può usare GoatCounter per contare le visite in forma anonima e aggregata, senza cookie di profilazione e senza incrociare i dati con la tua identità.</p>
+
+    <h2>8. Cookie e memoria del dispositivo</h2>
+    <p>Il sito usa la memoria tecnica del browser (localStorage) per ricordare il tuo accesso e far funzionare il servizio; il service worker conserva copie dei file del sito per l'apertura rapida come app. Non usiamo cookie di profilazione né di pubblicità di terze parti.</p>
+
+    <h2>9. I tuoi diritti</h2>
+    <p>Puoi chiedere in qualsiasi momento: di sapere quali dati abbiamo su di te, di correggerli, di cancellare il tuo account e i dati collegati, di revocare il consenso alle email. Per farlo usa i pulsanti di contatto qui sotto indicando l'indirizzo email del tuo account. La cancellazione dell'account comporta la perdita dell'accesso al servizio.</p>
+  </section>
+
+  <section class="card installa">
+    <h2>📲 Tieni il servizio a portata di mano</h2>
+    <p>Puoi aggiungere Assistenza Remota alla schermata principale del tuo telefono o computer, come un'app.</p>
+    <button class="btn btn-primario" id="btn-installa-app" type="button" style="display:none">Installa l'app</button>
+    <p class="piccolo" id="installa-app-hint">Su <strong>Android/Chrome</strong>: apri il menu del browser (⋮) e tocca «Installa app» o «Aggiungi a schermata Home».<br>
+    Su <strong>iPhone/Safari</strong>: tocca il pulsante Condividi e poi «Aggiungi alla schermata Home».</p>
+  </section>
+</main>
+
+<footer>
+  <p>Assistenza Remota Bisesi Gianluca — servizio gratuito di Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
+  <p><a class="btn-mail" href="mailto:contatti@vetrina2027.it">✉️ Scrivimi via email</a> <a class="btn-wa" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">💬 Contattami su WhatsApp</a></p>
+  <p><a href="index.html">Home</a></p>
+  <p class="firma">Sito realizzato da Gianluca Bisesi</p>
+</footer>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://vetrinaoccasioni.github.io/vetrina-lavoro/" style="color:#ffb400">Vetrina Lavoro</a> &middot;
+<a href="https://vetrinaoccasioni.site/convertitore-file/" style="color:#ffb400">Convertitore File Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/fumetti/" style="color:#ffb400">Fumetti Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/editor-pdf/" style="color:#ffb400">Editor PDF Bisesi Gianluca</a> &middot;
+<strong style="color:#ffffff">Assistenza Remota Bisesi Gianluca</strong> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<script src="installa-app.js"></script>
+<script type="module" src="auth.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

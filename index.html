@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistenza Remota Bisesi Gianluca — aiuto a distanza con schermo condiviso</title>
+<meta name="description" content="Assistenza Remota Bisesi Gianluca: servizio gratuito di assistenza a distanza. Chi chiede aiuto condivide il proprio schermo in sola visione, chi assiste vede tutto in diretta e guida con un puntatore, frecce, evidenziazioni e chat. Solo per utenti registrati con email verificata.">
+<link rel="canonical" href="https://vetrinaoccasioni.github.io/assistenza-remota/">
+<meta property="og:title" content="Assistenza Remota Bisesi Gianluca">
+<meta property="og:description" content="Aiuto a distanza gratuito: schermo condiviso in sola visione, puntatore guida, frecce, evidenziazioni e chat. I clic li fai sempre tu, davanti al tuo computer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vetrinaoccasioni.github.io/assistenza-remota/">
+<meta property="og:image" content="https://vetrinaoccasioni.github.io/assistenza-remota/icon-512.png">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <a class="marchio" href="index.html">
+      <img src="logo.webp" alt="Logo Assistenza Remota Bisesi Gianluca" width="46" height="46">
+      <span>Assistenza Remota <span class="nome">Bisesi Gianluca</span></span>
+    </a>
+    <nav>
+      <a href="#come-funziona">Come funziona</a>
+      <a href="#controllo-completo">Controllo completo</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="account.html" id="auth-link">Accedi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <img src="logo.webp" alt="" width="96" height="96">
+    <h1>Assistenza a distanza, semplice e sicura</h1>
+    <p class="sottotitolo">Hai un problema al computer o al telefono e non sai da dove cominciare? Con questo servizio
+    <strong>condividi il tuo schermo</strong> con chi ti assiste: lui vede tutto in diretta e ti guida passo passo,
+    indicandoti dove cliccare. Tu resti sempre davanti al tuo computer e fai tu i clic.</p>
+    <p class="banner-gratuito">GRATUITO — serve solo la registrazione gratuita con email verificata</p>
+  </section>
+
+  <div id="stato-generale" class="msg info" style="display:none" role="status"></div>
+
+  <section class="card blocco-registrazione" id="blocco-registrazione">
+    <h2>È GRATIS: registrati e parti subito</h2>
+    <p>Il servizio è <strong>completamente gratuito</strong>: per usarlo serve solo un account con la tua email.
+    Registrati, <strong>conferma la tua email</strong> dal link che ti arriva e potrai creare o raggiungere una sessione di assistenza.</p>
+    <p>
+      <a class="btn btn-primario" href="account.html">Registrati gratis</a>
+      <a class="btn btn-secondario" href="account.html">Accedi</a>
+    </p>
+    <p class="piccolo">La registrazione serve a proteggere le sessioni: solo le persone registrate possono creare una sessione o collegarsi con un codice.</p>
+  </section>
+
+  <div id="area-assistenza" style="display:none">
+    <section class="scelta-griglia" id="scelta-ruolo">
+      <div class="card ruolo">
+        <h2>🙋 Chiedi aiuto</h2>
+        <p>Crea una sessione e condividi il tuo schermo: chi ti assiste vedrà il tuo schermo e ti guiderà.</p>
+        <button class="btn btn-primario" id="btn-crea-sessione" type="button">Crea sessione di assistenza</button>
+      </div>
+      <div class="card ruolo">
+        <h2>🧑‍💻 Dai assistenza</h2>
+        <p>Inserisci il codice a 6 cifre che ti ha comunicato chi chiede aiuto e collegati alla sua sessione.</p>
+        <label for="input-codice">Codice sessione</label>
+        <input type="text" id="input-codice" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Es. 483920">
+        <button class="btn btn-primario" id="btn-collegati" type="button">Collegati</button>
+      </div>
+    </section>
+
+    <section class="card" id="sessione-schermo" style="display:none">
+      <h2>La tua sessione</h2>
+      <p>Comunica questo codice <strong>solo</strong> a chi deve assisterti:</p>
+      <p class="codice-sessione" id="codice-sessione">------</p>
+      <p class="piccolo" id="scadenza-sessione"></p>
+      <p id="stato-sessione-schermo"></p>
+      <p><button class="btn btn-primario" id="btn-condividi" type="button">Condividi il mio schermo</button></p>
+      <p class="avviso-condivisione" id="avviso-condivisione" style="display:none">🔴 STAI CONDIVIDENDO IL TUO SCHERMO: l'assistente lo sta vedendo in diretta. Puoi interrompere quando vuoi con il pulsante rosso qui sotto.</p>
+      <div class="video-wrap" id="contenitore-locale">
+        <video id="video-locale" autoplay muted playsinline></video>
+        <canvas id="canvas-locale"></canvas>
+      </div>
+      <p class="piccolo">L'immagine piccola qui sopra è il tuo schermo, così come lo vede l'assistente. Il suo puntatore guida compare qui sopra: seguilo e clicca tu dove ti indica.</p>
+      <p><button class="btn btn-rosso" id="btn-interrompi" type="button" style="display:none">Interrompi condivisione</button></p>
+    </section>
+
+    <section class="card" id="sessione-assistente" style="display:none">
+      <h2>Schermo condiviso</h2>
+      <p id="stato-sessione-assistente"></p>
+      <div class="strumenti" role="toolbar" aria-label="Strumenti di guida">
+        <button class="btn-strumento attivo" type="button" data-strumento="puntatore">🖱️ Puntatore guida</button>
+        <button class="btn-strumento" type="button" data-strumento="freccia">➡️ Freccia</button>
+        <button class="btn-strumento" type="button" data-strumento="evidenzia">🖍️ Evidenzia</button>
+        <button class="btn-secondario" id="btn-cancella-indicazioni" type="button">Cancella indicazioni</button>
+      </div>
+      <div class="video-wrap interattivo" id="contenitore-remoto">
+        <video id="video-remoto" autoplay playsinline></video>
+        <canvas id="canvas-remoto"></canvas>
+      </div>
+      <p class="piccolo"><strong>Puntatore guida:</strong> muovi il mouse sull'immagine e dall'altra parte si vede il tuo cursore con la scritta «Assistente». <strong>Cliccando</strong> con lo strumento Puntatore compare un cerchio pulsante nel punto esatto: è come avere un dito che indica «clicca qui». Con <strong>Freccia</strong> trascina per disegnare una freccia che resta visibile finché non la cancelli; con <strong>Evidenzia</strong> sottolinei una zona (sparisce da sola dopo pochi secondi).</p>
+      <p><button class="btn btn-rosso" id="btn-chiudi-sessione" type="button">Chiudi sessione</button></p>
+    </section>
+
+    <section class="card" id="sezione-chat" style="display:none">
+      <h2>💬 Chat della sessione</h2>
+      <div id="elenco-messaggi" aria-live="polite"></div>
+      <form id="form-messaggio">
+        <input type="text" id="input-messaggio" maxlength="500" placeholder="Scrivi un messaggio…" aria-label="Scrivi un messaggio">
+        <button class="btn btn-primario" type="submit">Invia</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="card" id="blocco-extra" style="display:none">
+    <h2>Consigli per una sessione tranquilla</h2>
+    <ul class="passi">
+      <li>Prima di condividere, chiudi le finestre con dati personali che non servono all'assistenza (email, foto, documenti privati): chi assiste vede tutto quello che mostri sullo schermo.</li>
+      <li>Comunica il codice sessione solo alla persona che deve assisterti: è la chiave della sessione e scade dopo 30 minuti.</li>
+      <li>Se qualcosa non ti convince, interrompi subito la condivisione con il pulsante rosso: la visione si chiude all'istante.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="come-funziona">
+    <h2>Come funziona, passo per passo</h2>
+    <ol class="passi">
+      <li><strong>Entrambi registrati.</strong> Chi chiede aiuto e chi assiste devono avere un account gratuito con email verificata su questo sito.</li>
+      <li><strong>Chi chiede aiuto crea la sessione.</strong> Con «Crea sessione di assistenza» riceve un codice a 6 cifre e lo comunica a chi lo assiste (a voce, per telefono o in chat).</li>
+      <li><strong>Condivisione dello schermo.</strong> Chi chiede aiuto preme «Condividi il mio schermo» e sceglie dal selettore del browser cosa mostrare: una finestra, una scheda oppure tutto lo schermo. Senza questa scelta, nessuno vede niente.</li>
+      <li><strong>Chi assiste si collega col codice.</strong> Vede lo schermo condiviso in diretta, a tutto riquadro.</li>
+      <li><strong>La guida.</strong> L'assistente indica con il <strong>puntatore guida</strong>: è come avere un dito che indica dove cliccare sullo schermo — ma <strong>i clic li fa sempre la persona davanti al suo computer</strong>. Può anche disegnare frecce ed evidenziazioni temporanee e scrivere nella chat della sessione.</li>
+      <li><strong>Chiusura.</strong> Chi condivide può interrompere in qualsiasi momento con il pulsante rosso «Interrompi condivisione»; anche l'assistente può chiudere la sessione. Alla chiusura, la sessione viene segnata chiusa e il codice non vale più.</li>
+    </ol>
+    <div class="limiti">
+      <h3>Limiti dichiarati, in chiaro</h3>
+      <ul>
+        <li><strong>È solo visione:</strong> da una pagina web <strong>non è possibile</strong> muovere il mouse o usare la tastiera del computer dell'altro — i browser lo vietano, per proteggere chi riceve assistenza. Per il controllo vero serve un programma installato: vedi la sezione «Controllo completo» qui sotto.</li>
+        <li><strong>Nessuna registrazione:</strong> le sessioni non vengono registrate né salvate da nessuna parte.</li>
+        <li><strong>Connessione diretta:</strong> video e indicazioni viaggiano direttamente tra i due browser (tecnologia WebRTC). Su alcune reti particolari il collegamento diretto potrebbe non stabilirsi: in quel caso lo segnaliamo in pagina e si può riprovare.</li>
+        <li><strong>Durata massima:</strong> ogni sessione di visione dura al massimo 30 minuti; poi si chiude da sola e, se serve, se ne crea una nuova.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="controllo-completo">
+    <h2>Controllo completo con il nostro programma <span class="piccolo">(in preparazione)</span></h2>
+    <p>La visione con puntatore guida basta nella maggior parte dei casi. Ma se serve il <strong>controllo vero di mouse e tastiera</strong> — cioè che l'assistente operi direttamente sul computer assistito — da una pagina web non si può fare: serve un <strong>piccolo programma installato volontariamente</strong> sul computer di chi riceve assistenza, come fanno i servizi di desktop remoto.</p>
+    <ul class="passi">
+      <li><strong>Installazione volontaria:</strong> il programma lo scarica e lo avvia solo la persona che riceve assistenza, quando vuole lei. Nessun avvio automatico, nessuna partenza insieme al computer.</li>
+      <li><strong>Solo con codice sessione:</strong> il programma si collega solo se viene inserito il codice della sessione creata dall'assistente qui sul sito.</li>
+      <li><strong>Sempre visibile:</strong> durante il controllo, sul computer assistito resta sempre in vista l'avviso che il controllo è attivo.</li>
+      <li><strong>Chiusura immediata:</strong> la persona assistita può chiudere il programma e fermare tutto in qualsiasi momento (anche con il tasto ESC); anche l'assistente può chiudere la sessione dal sito.</li>
+      <li><strong>Nessuna registrazione:</strong> il programma non registra e non salva niente.</li>
+    </ul>
+    <p style="margin:20px 0">
+      <a class="btn btn-primario" href="programma-assistenza-remota.zip" download style="font-size:19px;padding:16px 28px">⬇️ Scarica il programma</a>
+    </p>
+    <p class="nota-colludo"><strong>Avviso:</strong> il programma è pronto da scaricare, l'attivazione del controllo completo verrà completata a breve: per ora è attiva l'assistenza in visione con puntatore guida. Il controllo funziona <strong>solo</strong> con il programma avviato dall'altra parte e l'attivazione del servizio è in completamento (collaudo in corso).</p>
+
+    <h3>Avvia una sessione di controllo (per chi assiste)</h3>
+    <p>Se assisti tu: crea qui la sessione di controllo e comunica il codice alla persona da assistere, che lo inserirà nel programma sul suo computer. Per creare la sessione serve il tuo account gratuito (lo stesso della registrazione qui sopra).</p>
+    <p><button class="btn btn-primario" id="btn-crea-controllo" type="button">Crea sessione di controllo</button></p>
+    <p id="stato-controllo" role="status"></p>
+    <div id="pannello-controllo" style="display:none">
+      <p>Comunica questo codice alla persona da assistere:</p>
+      <p class="codice-sessione" id="codice-controllo">------</p>
+      <p><button class="btn btn-primario" id="btn-avvia-controllo" type="button" disabled>Avvia collegamento</button></p>
+      <div class="video-wrap" id="contenitore-controllo" style="display:none">
+        <video id="video-controllo" autoplay playsinline></video>
+      </div>
+      <p class="piccolo">Quando il collegamento è attivo, il mouse che muovi sopra il video e i clic agiscono sul computer assistito. Per scrivere con la tastiera attiva il pulsante qui sotto; per testi lunghi usa la riga «Scrivi testo». Il tasto ESC non viene mai inviato: è riservato alla persona assistita per fermare tutto.</p>
+      <p><button class="btn-secondario" id="btn-tastiera" type="button">⌨️ Attiva la tastiera</button></p>
+      <div class="riga-testo">
+        <input type="text" id="input-testo-controllo" maxlength="500" placeholder="Testo da scrivere sull'altro computer…">
+        <button class="btn btn-secondario" id="btn-invia-testo" type="button">Scrivi testo</button>
+      </div>
+      <p><button class="btn btn-rosso" id="btn-chiudi-controllo" type="button">Chiudi sessione</button></p>
+    </div>
+  </section>
+
+  <section class="card installa">
+    <h2>📲 Tieni il servizio a portata di mano</h2>
+    <p>Puoi aggiungere Assistenza Remota alla schermata principale del tuo telefono o computer, come un'app: si apre a tutto schermo e ritrovi subito le tue sessioni.</p>
+    <button class="btn btn-primario" id="btn-installa-app" type="button" style="display:none">Installa l'app</button>
+    <p class="piccolo" id="installa-app-hint">Su <strong>Android/Chrome</strong>: apri il menu del browser (⋮) e tocca «Installa app» o «Aggiungi a schermata Home».<br>
+    Su <strong>iPhone/Safari</strong>: tocca il pulsante Condividi e poi «Aggiungi alla schermata Home».</p>
+  </section>
+</main>
+
+<!-- BANNER OPPORTUNITA (approvati da Gianluca il 24/12/2026) -->
+<div style="max-width:900px;margin:26px auto;padding:0 16px">
+  <a href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#ff3d2e,#e01e14);border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbSatispayPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#e01e14">S</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Satispay?</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#ffe9e7;margin-top:2px">Scarica l'app dal nostro link e ottieni <strong>5&euro; di benvenuto</strong></span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#e01e14;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
+  </a>
+</div>
+<style>@keyframes gbSatispayPulse{0%,100%{box-shadow:0 10px 26px rgba(224,30,20,.45)}50%{box-shadow:0 0 0 6px rgba(255,61,46,.35),0 0 38px 12px rgba(255,61,46,.55)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#15181d,#000000);border:2px solid #2c313a;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevolutPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#000000">R</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Revolut?</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#c9d1d9;margin-top:2px">Unisciti a oltre <strong>80 milioni di utenti</strong>: scarica l'app dal nostro link</span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
+  </a>
+</div>
+<style>@keyframes gbRevolutPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.28),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#0a1e3f,#04122b);border:2px solid #1d3f74;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevBizPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#0a1e3f">R</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Hai un'azienda? Prova Revolut Business</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#bcd2f5;margin-top:2px">Il conto business semplice e veloce per pagamenti e spese: <strong>aprilo dal nostro link</strong></span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbRevBizPulse 1.1s ease-in-out infinite">Apri il conto</span>
+  </a>
+</div>
+<style>@keyframes gbRevBizPulse{0%,100%{box-shadow:0 10px 26px rgba(4,18,43,.5)}50%{box-shadow:0 0 0 6px rgba(77,163,255,.30),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://www.vetrina2027.it/vetrina-duo.html" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(120deg,#6e5514,#c9a227 55%,#a8841c);border:2px solid #8a6d1f;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbDuoPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#3a2c07;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#f5d76e">VD</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Nuova iniziativa: VETRINA DUO</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#fff8e1;margin-top:2px">La card sconti del territorio: fino al <strong>&#8722;50%</strong> e <strong>2&#215;1</strong> per chi va in due. Card <strong>4,99&#8364;/anno</strong>, accredito <strong>gratuito</strong> per le attivit&#224;. Attiva da <strong>febbraio 2027</strong>: entra nel giro!</span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#f5d76e;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scopri di pi&#249;</span>
+  </a>
+</div>
+<style>@keyframes gbDuoPulse{0%,100%{box-shadow:0 10px 26px rgba(160,125,20,.45)}50%{box-shadow:0 0 0 6px rgba(201,162,39,.35),0 0 38px 12px rgba(201,162,39,.55)}}</style>
+
+<footer>
+  <p>Assistenza Remota Bisesi Gianluca — servizio gratuito di Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
+  <p><a class="btn-mail" href="mailto:contatti@vetrina2027.it">✉️ Scrivimi via email</a> <a class="btn-wa" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">💬 Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+  <p class="firma">Sito realizzato da Gianluca Bisesi</p>
+</footer>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://vetrinaoccasioni.github.io/vetrina-lavoro/" style="color:#ffb400">Vetrina Lavoro</a> &middot;
+<a href="https://vetrinaoccasioni.site/convertitore-file/" style="color:#ffb400">Convertitore File Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/fumetti/" style="color:#ffb400">Fumetti Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/editor-pdf/" style="color:#ffb400">Editor PDF Bisesi Gianluca</a> &middot;
+<strong style="color:#ffffff">Assistenza Remota Bisesi Gianluca</strong> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<script src="installa-app.js"></script>
+<script type="module" src="auth.js"></script>
+<script type="module" src="assistenza.js"></script>
+<script type="module" src="gate.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
