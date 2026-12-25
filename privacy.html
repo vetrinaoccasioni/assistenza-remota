@@ -86,41 +86,26 @@
 
 
 <!-- BANNER OPPORTUNITA (approvati da Gianluca il 24/12/2026) -->
-<div style="max-width:900px;margin:26px auto;padding:0 16px">
-  <a href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#ff3d2e,#e01e14);border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbSatispayPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#e01e14">S</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Satispay?</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#ffe9e7;margin-top:2px">Scarica l'app dal nostro link e ottieni <strong>5&euro; di benvenuto</strong></span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#e01e14;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
-  </a>
-</div>
-<style>@keyframes gbSatispayPulse{0%,100%{box-shadow:0 10px 26px rgba(224,30,20,.45)}50%{box-shadow:0 0 0 6px rgba(255,61,46,.35),0 0 38px 12px rgba(255,61,46,.55)}}</style>
+<style>
+.bp-pill{display:flex;align-items:center;justify-content:center;gap:14px;width:92%;max-width:900px;margin:0 auto 12px;padding:13px 26px;border:2px solid #c9a227;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);font-weight:700;font-size:1.06rem;line-height:1.25;text-align:center;font-family:'Poppins',Arial,Helvetica,sans-serif;box-sizing:border-box}
+.bp-pill .bp-cta{font-weight:900;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.bp-chip{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;box-sizing:border-box}
+.bp-chip small{font-size:.85rem}
+.bp-satispay{background:linear-gradient(135deg,#ff3d2e,#e01e14);color:#ffffff}
+.bp-satispay .bp-chip{background:#ffffff;color:#e01e14}
+.bp-revolut{background:#0b0b0d;color:#ffffff}
+.bp-revolut .bp-chip{background:#ffffff;color:#0b0b0d}
+.bp-revbiz{background:linear-gradient(135deg,#123a63,#0a1e38);color:#ffffff}
+.bp-revbiz .bp-chip{background:#ffffff;color:#0a2a52}
+.bp-duo{background:linear-gradient(135deg,#d9ab2d,#a87f14);color:#2e2100}
+.bp-duo .bp-chip{background:#3a2c05;color:#f2c94c}
+@media (max-width:560px){.bp-pill{font-size:.95rem;padding:12px 16px;gap:10px}.bp-chip{width:32px;height:32px;font-size:1rem}}
+</style>
+<a class="bp-pill bp-satispay" href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored"><span class="bp-chip">S</span><span>Non hai ancora Satispay? Per te <b>5€ di benvenuto</b> &nbsp;<span class="bp-cta">Scarica ora</span></span></a>
 
-<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
-  <a href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#15181d,#000000);border:2px solid #2c313a;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevolutPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#000000">R</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Revolut?</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#c9d1d9;margin-top:2px">Unisciti a oltre <strong>80 milioni di utenti</strong>: scarica l'app dal nostro link</span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
-  </a>
-</div>
-<style>@keyframes gbRevolutPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.28),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+<a class="bp-pill bp-revolut" href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored"><span class="bp-chip">R</span><span>Non hai ancora Revolut? Unisciti a <b>oltre 80 milioni di utenti</b> &nbsp;<span class="bp-cta">Scarica ora</span></span></a>
 
-<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
-  <a href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#0a1e3f,#04122b);border:2px solid #1d3f74;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevBizPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#0a1e3f">R</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Hai un'azienda? Prova Revolut Business</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#bcd2f5;margin-top:2px">Il conto business semplice e veloce per pagamenti e spese: <strong>aprilo dal nostro link</strong></span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbRevBizPulse 1.1s ease-in-out infinite">Apri il conto</span>
-  </a>
-</div>
-<style>@keyframes gbRevBizPulse{0%,100%{box-shadow:0 10px 26px rgba(4,18,43,.5)}50%{box-shadow:0 0 0 6px rgba(77,163,255,.30),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+<a class="bp-pill bp-revbiz" href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored"><span class="bp-chip">R</span><span>Hai un'azienda? <b>Revolut Business</b>, il conto business semplice e veloce &nbsp;<span class="bp-cta">Apri il conto</span></span></a>
 
 <!-- BIGLIETTO COMPLETO — sezione «Vuoi che lo facciamo noi?» (regola 25/12/2026: in fondo a TUTTE le pagine di TUTTI i siti) -->
 <style>
@@ -149,14 +134,13 @@
 .gbv-prev{display:inline-block;background:#1f4e79;color:#fff;font-weight:800;font-size:1.05rem;padding:14px 26px;border-radius:999px;text-decoration:none}
 @keyframes gbvScorri{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes gbvLamp{0%,100%{opacity:1}50%{opacity:.45}}
-</style>
+.gbv-gal{overflow:hidden;margin-top:20px}.gbv-gal-in{display:flex;gap:12px;width:max-content;animation:gbvGal 116s linear infinite}.gbv-gal:hover .gbv-gal-in{animation-play-state:paused}.gbv-gal img{height:230px;width:auto;border-radius:12px;cursor:pointer;flex:0 0 auto;box-shadow:0 4px 12px rgba(10,37,71,.18)}@media (max-width:560px){.gbv-gal img{height:160px}}@keyframes gbvGal{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.gbv-gal-in{animation:none}}.gbv-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:99999;cursor:pointer}.gbv-lb.open{display:flex}.gbv-lb img{max-width:94vw;max-height:92vh;border-radius:10px} </style>
 <div class="gbv-box">
   <div class="gbv-riga">
     <div class="gbv-foto">
       <img class="pr" src="https://gianlucabisesisocialmediamanager.space/foto-ufficio-gianluca.jpg" alt="Gianluca Bisesi alla scrivania, con i siti realizzati sulla bacheca">
       <div class="gbv-nome">Gianluca Bisesi</div>
       <div class="gbv-ruolo">Webmaster &amp; Social Media Manager</div>
-      <img class="loc" src="https://gianlucabisesisocialmediamanager.space/locandina-email-marketing-30euro.png" alt="Offerta email marketing: 5.000 invii al mese a 30 euro al mese">
     </div>
     <div class="gbv-corpo">
       <h3>Vuoi che lo facciamo noi?</h3>
@@ -174,8 +158,104 @@
       <div class="gbv-bottoni"><a class="gbv-wa" href="https://wa.me/393791607767" target="_blank" rel="noopener">Scrivimi su WhatsApp</a><a class="gbv-prev" href="https://gianlucabisesisocialmediamanager.space/#contatti">Chiedi un preventivo gratuito</a></div>
     </div>
   </div>
+  <div class="gbv-gal" aria-label="Galleria locandine">
+    <div class="gbv-gal-in">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-vetrina-99-codice.jpg" alt="Dietro ogni sito: ore e ore di codice — il tuo sito vetrina a 99 euro" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/buon-natale-2026.jpg" alt="Locandina di auguri: Buon Natale 2026" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-vetrina.jpg" alt="Locandina Sito Vetrina: la tua attività online in una pagina" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/e-commerce.jpg" alt="Locandina E-commerce: vendi online i tuoi prodotti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/gestione-social.jpg" alt="Locandina Gestione Social: pagine Facebook e Instagram curate per te" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/email-marketing.jpg" alt="Locandina Email Marketing: newsletter e invii ai tuoi clienti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/landing-page.jpg" alt="Locandina Landing Page: una pagina che trasforma le visite in contatti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/portfolio.jpg" alt="Locandina Portfolio: mostra i tuoi lavori al meglio" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-hotel-bb.jpg" alt="Locandina Sito per Hotel e B&B: più prenotazioni dirette" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-professionisti.jpg" alt="Locandina Sito per Professionisti: studi e consulenti online" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-ristorante.jpg" alt="Locandina Sito per Ristoranti: menu e prenotazioni online" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/blog.jpg" alt="Locandina Blog: articoli che ti fanno trovare su Google" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-sito.jpg" alt="Offerta Sito Web: il tuo sito vetrina a 99 euro una tantum" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-social.jpg" alt="Offerta Gestione Social a 99 euro al mese" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-completo.jpg" alt="Offerta Pacchetto Completo sito e social a 150 euro al mese" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-app-vetrina.jpg" alt="Offerta App Vetrina per la tua attività" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-app-misura.jpg" alt="Offerta App su Misura per la tua attività" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-fatture.jpg" alt="Locandina App Fatture di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-su-misura.jpg" alt="Locandina App su Misura di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-buste-paga.jpg" alt="Locandina App Buste Paga di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-centri-sportivi.jpg" alt="Locandina App Centri Sportivi di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-cv.jpg" alt="Locandina App Genera CV di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-deliveroo.jpg" alt="Locandina App Deliveroo di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-diario-tratte.jpg" alt="Locandina App Diario Tratte di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-dieta.jpg" alt="Locandina App Dieta di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-risolvi.jpg" alt="Locandina App Risolvi Algebra e Geometria di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/satispay.jpg" alt="Locandina Satispay: 5 euro di benvenuto per te" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/revolut.jpg" alt="Locandina Revolut: unisciti a milioni di utenti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/revolut-business.jpg" alt="Locandina Revolut Business: il conto business semplice e veloce" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-vetrina-99-codice.jpg" alt="Dietro ogni sito: ore e ore di codice — il tuo sito vetrina a 99 euro" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/buon-natale-2026.jpg" alt="Locandina di auguri: Buon Natale 2026" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-vetrina.jpg" alt="Locandina Sito Vetrina: la tua attività online in una pagina" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/e-commerce.jpg" alt="Locandina E-commerce: vendi online i tuoi prodotti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/gestione-social.jpg" alt="Locandina Gestione Social: pagine Facebook e Instagram curate per te" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/email-marketing.jpg" alt="Locandina Email Marketing: newsletter e invii ai tuoi clienti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/landing-page.jpg" alt="Locandina Landing Page: una pagina che trasforma le visite in contatti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/portfolio.jpg" alt="Locandina Portfolio: mostra i tuoi lavori al meglio" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-hotel-bb.jpg" alt="Locandina Sito per Hotel e B&B: più prenotazioni dirette" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-professionisti.jpg" alt="Locandina Sito per Professionisti: studi e consulenti online" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/sito-ristorante.jpg" alt="Locandina Sito per Ristoranti: menu e prenotazioni online" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/blog.jpg" alt="Locandina Blog: articoli che ti fanno trovare su Google" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-sito.jpg" alt="Offerta Sito Web: il tuo sito vetrina a 99 euro una tantum" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-social.jpg" alt="Offerta Gestione Social a 99 euro al mese" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-completo.jpg" alt="Offerta Pacchetto Completo sito e social a 150 euro al mese" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-app-vetrina.jpg" alt="Offerta App Vetrina per la tua attività" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/offerta-app-misura.jpg" alt="Offerta App su Misura per la tua attività" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-fatture.jpg" alt="Locandina App Fatture di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-su-misura.jpg" alt="Locandina App su Misura di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-buste-paga.jpg" alt="Locandina App Buste Paga di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-centri-sportivi.jpg" alt="Locandina App Centri Sportivi di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-cv.jpg" alt="Locandina App Genera CV di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-deliveroo.jpg" alt="Locandina App Deliveroo di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-diario-tratte.jpg" alt="Locandina App Diario Tratte di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-dieta.jpg" alt="Locandina App Dieta di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/app-risolvi.jpg" alt="Locandina App Risolvi Algebra e Geometria di Bisesi Gianluca" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/satispay.jpg" alt="Locandina Satispay: 5 euro di benvenuto per te" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/revolut.jpg" alt="Locandina Revolut: unisciti a milioni di utenti" loading="lazy">
+      <img src="https://gianlucabisesisocialmediamanager.space/img/locandine/revolut-business.jpg" alt="Locandina Revolut Business: il conto business semplice e veloce" loading="lazy">
+    </div>
+  </div>
 </div>
 <!-- FINE BIGLIETTO COMPLETO -->
+<div class="gbv-lb" id="gbvLb" role="dialog" aria-label="Locandina ingrandita"><img id="gbvLbImg" src="" alt="Locandina ingrandita"></div>
+<script>
+(function(){if(window.__gbvLb)return;window.__gbvLb=1;
+var lb=document.getElementById('gbvLb'),li=document.getElementById('gbvLbImg');
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('.gbv-gal img')){li.src=e.target.src;lb.classList.add('open');}
+  else if(e.target===lb||e.target===li){lb.classList.remove('open');li.src='';}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open');li.src='';}});
+})();
+</script>
+
+<script>
+(function(){
+  function build(){
+    if(!window.LOCANDINE||!window.LOCANDINE.length) return false;
+    var base='https://gianlucabisesisocialmediamanager.space/';
+    var strips=document.querySelectorAll('.gbv-gal-in');
+    for(var k=0;k<strips.length;k++){
+      var html='';
+      for(var r=0;r<2;r++){ for(var i=0;i<window.LOCANDINE.length;i++){ var l=window.LOCANDINE[i];
+        html+='<img src="'+base+l.src+'" alt="'+String(l.alt||'').replace(/"/g,'&quot;')+'" loading="lazy">'; } }
+      strips[k].innerHTML=html;
+    }
+    return true;
+  }
+  if(build()) return;
+  var sc=document.createElement('script');
+  sc.src='https://gianlucabisesisocialmediamanager.space/locandine.js';
+  sc.onload=build;
+  document.head.appendChild(sc);
+})();
+</script>
+
 
 
 <footer>
