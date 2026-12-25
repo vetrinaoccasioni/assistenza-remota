@@ -45,7 +45,7 @@
           <input type="password" id="log-password" required autocomplete="current-password">
         </label>
         <button type="submit" class="pulsante">Accedi</button>
-        <button type="button" id="btn-google" class="pulsante pulsante-google">Accedi con Google</button>
+        <button type="button" id="btn-google" class="pulsante pulsante-google" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Accedi con Google</button>
       </form>
 
       <form id="form-registrazione" class="auth-box">
@@ -61,6 +61,9 @@
             <label for="cf-cons" style="font-weight:400;font-size:.92rem;color:#444;margin:0;line-height:1.5">Autorizzo Gianluca Bisesi a ricontattarmi e a inviarmi email informative e promozionali sui suoi servizi. Ho letto l'<a href="privacy.html">informativa privacy</a>. *</label>
           </div>
           <button type="submit" class="pulsante">Crea il mio account</button>
+          <p class="nota" style="text-align:center;margin:14px 0 6px">&mdash; oppure &mdash;</p>
+          <button type="button" id="btn-google-reg" class="pulsante pulsante-google" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Registrati con Google</button>
+          <p class="nota" style="font-size:.92rem;line-height:1.5;margin-top:8px">Registrandoti con Google autorizzi Bisesi Gianluca a ricontattarti via email con offerte e novità. Niente spam, disiscrizione in ogni email.</p>
         <p class="nota">Registrandoti accetti la nostra <a href="privacy.html">informativa privacy</a>. Dopo la registrazione riceverai l'email di verifica: l'account sarà valido solo dopo la conferma.</p>
       </form>
     </div>
@@ -89,41 +92,26 @@
 </main>
 
 <!-- BANNER OPPORTUNITA (approvati da Gianluca il 24/12/2026) -->
-<div style="max-width:900px;margin:26px auto;padding:0 16px">
-  <a href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#ff3d2e,#e01e14);border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbSatispayPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#e01e14">S</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Satispay?</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#ffe9e7;margin-top:2px">Scarica l'app dal nostro link e ottieni <strong>5&euro; di benvenuto</strong></span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#e01e14;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
-  </a>
-</div>
-<style>@keyframes gbSatispayPulse{0%,100%{box-shadow:0 10px 26px rgba(224,30,20,.45)}50%{box-shadow:0 0 0 6px rgba(255,61,46,.35),0 0 38px 12px rgba(255,61,46,.55)}}</style>
+<style>
+.bp-pill{display:flex;align-items:center;justify-content:center;gap:14px;width:92%;max-width:900px;margin:0 auto 12px;padding:13px 26px;border:2px solid #c9a227;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);font-weight:700;font-size:1.06rem;line-height:1.25;text-align:center;font-family:'Poppins',Arial,Helvetica,sans-serif;box-sizing:border-box}
+.bp-pill .bp-cta{font-weight:900;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.bp-chip{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;box-sizing:border-box}
+.bp-chip small{font-size:.85rem}
+.bp-satispay{background:linear-gradient(135deg,#ff3d2e,#e01e14);color:#ffffff}
+.bp-satispay .bp-chip{background:#ffffff;color:#e01e14}
+.bp-revolut{background:#0b0b0d;color:#ffffff}
+.bp-revolut .bp-chip{background:#ffffff;color:#0b0b0d}
+.bp-revbiz{background:linear-gradient(135deg,#123a63,#0a1e38);color:#ffffff}
+.bp-revbiz .bp-chip{background:#ffffff;color:#0a2a52}
+.bp-duo{background:linear-gradient(135deg,#d9ab2d,#a87f14);color:#2e2100}
+.bp-duo .bp-chip{background:#3a2c05;color:#f2c94c}
+@media (max-width:560px){.bp-pill{font-size:.95rem;padding:12px 16px;gap:10px}.bp-chip{width:32px;height:32px;font-size:1rem}}
+</style>
+<a class="bp-pill bp-satispay" href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored"><span class="bp-chip">S</span><span>Non hai ancora Satispay? Per te <b>5€ di benvenuto</b> &nbsp;<span class="bp-cta">Scarica ora</span></span></a>
 
-<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
-  <a href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#15181d,#000000);border:2px solid #2c313a;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevolutPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#000000">R</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Revolut?</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#c9d1d9;margin-top:2px">Unisciti a oltre <strong>80 milioni di utenti</strong>: scarica l'app dal nostro link</span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
-  </a>
-</div>
-<style>@keyframes gbRevolutPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.28),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+<a class="bp-pill bp-revolut" href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored"><span class="bp-chip">R</span><span>Non hai ancora Revolut? Unisciti a <b>oltre 80 milioni di utenti</b> &nbsp;<span class="bp-cta">Scarica ora</span></span></a>
 
-<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
-  <a href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#0a1e3f,#04122b);border:2px solid #1d3f74;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevBizPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#0a1e3f">R</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Hai un'azienda? Prova Revolut Business</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#bcd2f5;margin-top:2px">Il conto business semplice e veloce per pagamenti e spese: <strong>aprilo dal nostro link</strong></span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbRevBizPulse 1.1s ease-in-out infinite">Apri il conto</span>
-  </a>
-</div>
-<style>@keyframes gbRevBizPulse{0%,100%{box-shadow:0 10px 26px rgba(4,18,43,.5)}50%{box-shadow:0 0 0 6px rgba(77,163,255,.30),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+<a class="bp-pill bp-revbiz" href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored"><span class="bp-chip">R</span><span>Hai un'azienda? <b>Revolut Business</b>, il conto business semplice e veloce &nbsp;<span class="bp-cta">Apri il conto</span></span></a>
 
 <!-- BIGLIETTO COMPLETO — sezione «Vuoi che lo facciamo noi?» (regola 25/12/2026: in fondo a TUTTE le pagine di TUTTI i siti) -->
 <style>
