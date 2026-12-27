@@ -459,3 +459,9 @@ ul,ol{list-style-position:inside}
 .riga-testo{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .riga-testo input[type="text"]{flex:1;min-width:200px;max-width:430px;padding:12px;border:1.5px solid #c9d6e2;border-radius:10px;font-size:16px;text-align:left}
 .nota-colludo{background:#fff7e0;border:1.5px dashed #b8860b;border-radius:12px;padding:14px;margin:16px 0;font-size:15px}
+
+/* Regola ferrea 27/12/2026: dentro l'app installata (standalone) si vede SOLO il materiale dell'app:
+   niente pillole, biglietto, striscia rete, riquadro tester o banner promozionali. Da browser resta tutto. */
+@media (display-mode: standalone) {
+  .bp-pill, .bp-pop, .gbv-box, .rete-strip, .tst-box, .gbv-promo, .installa-app, .banner-gratuito, .card.installa { display: none !important; }
+}

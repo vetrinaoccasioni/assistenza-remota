@@ -1,8 +1,8 @@
 // Assistenza Remota Bisesi Gianluca — Service Worker
-// Conserva i file del sito per un'apertura rapida (cache "assistenza-remota-v2").
+// Conserva i file del sito per un'apertura rapida (cache "assistenza-remota-v3").
 // Le chiamate a Firebase e i collegamenti WebRTC NON passano da qui:
 // le sessioni funzionano solo online e in diretta.
-const CACHE = "assistenza-remota-v2";
+const CACHE = "assistenza-remota-v3";
 const FILE_DA_CONSERVARE = [
   "./",
   "./index.html",
