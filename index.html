@@ -403,5 +403,24 @@ if ("serviceWorker" in navigator) {
 /* Chat Falco: pulsante lampeggiante in home — regola 25/12/2026 */
 (function(){var n=0;var t=setInterval(function(){var b=document.querySelector('.cf-bottone');if(b){b.classList.add('chat-lampeggia');clearInterval(t);}else if(++n>40){clearInterval(t);}},200);})();
 </script>
+<script>
+(function(){
+  var st=document.createElement('style');
+  st.textContent='img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}body{-webkit-user-select:none;-moz-user-select:none;user-select:none}input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;-moz-user-select:text;user-select:text}';
+  document.head.appendChild(st);
+  function inCampo(e){var t=e.target;return t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]');}
+  document.addEventListener('contextmenu',function(e){if(!inCampo(e))e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+  document.addEventListener('copy',function(e){if(!inCampo(e))e.preventDefault();});
+  document.addEventListener('cut',function(e){if(!inCampo(e))e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    if(inCampo(e))return;
+    var k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&['c','x','s','u','p'].indexOf(k)>-1)e.preventDefault();
+    if((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j'].indexOf(k)>-1)e.preventDefault();
+    if(e.key==='F12')e.preventDefault();
+  });
+})();
+</script>
 </body>
 </html>
